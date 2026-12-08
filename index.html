@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>HTML + CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="row1">
+      <div class="firstbox center-content">
+        <img
+          src="images/flashlight.png"
+          class="clickable1 inventory-item"
+          onclick="collectItem('flashlight')"
+        />
+      </div>
+
+      <div class="secondbox center-content">
+        <img
+          src="images/motor.png"
+          class="clickable1 inventory-item"
+          onclick="collectItem('motor')"
+        />
+      </div>
+
+      <div class="thirdbox center-content">
+        <img
+          src="images/gas_tank.png"
+          class="clickable1 inventory-item"
+          onclick="collectItem('gasTank')"
+        />
+      </div>
+
+      <div class="fourthbox center-content">
+        <img
+          src="images/propeller.png"
+          class="clickable1 inventory-item"
+          onclick="collectItem('propeller')"
+        />
+      </div>
+
+      <div class="fifthbox center-content">
+        <img
+          src="images/flare.png"
+          class="clickable1 inventory-item"
+          onclick="collectItem('flare')"
+        />
+      </div>
+      <div class="box1 center-content">
+        <img src="" />
+      </div>
+      <div class="box2"></div>
+      <div class="box1 center-content"></div>
+    </div>
+    <div class="row2">
+      <div class="box1"></div>
+      <div class="box2 center-content">
+        <img
+          src="images/jw_boat1.0.png"
+          class="clickable1"
+          draggable="false"
+          id="jw_boat"
+          alt="Boat"
+          width="270"
+          onclick="boat1()"
+        />
+      </div>
+      <div class="box1 center-content">
+        <img
+          src="images/Spinosaurus_slightly_larger.png"
+          class="fly-forward"
+          id="spinosaurus"
+          alt="Spino_101"
+          width="520"
+        />
+      </div>
+    </div>
+    <div class="row1">
+      <div class="box1"></div>
+      <div class="box2 center-content">
+        <img src="images/inventory.png" />
+      </div>
+      <div class="box1"></div>
+    </div>
+    <!-- BOAT SPEECH BUBBLE -->
+    <img
+      src="images/boat-speech-bubble.png"
+      id="boatSpeechBubble"
+      alt="There's the boat! Let's get out of here!"
+    />
+
+    <div class="text" id="gameText"></div>
+
+    <audio src="sounds/spino.wav" id="spinoSound"></audio>
+    <audio src="sounds/jurassic world.wav" id="jwSound"></audio>
+    <audio src="sounds/death.wav" id="deathSound"></audio>
+    <audio src="sounds/flashlight.wav" id="flashlightSound"></audio>
+    <audio src="sounds/motor.wav" id="motorSound"></audio>
+    <audio src="sounds/gas_tank.wav" id="gasTankSound"></audio>
+    <audio src="sounds/propeller.wav" id="propellerSound"></audio>
+    <audio src="sounds/flare.wav" id="flareSound"></audio>
+    <audio
+      src="sounds/when_dinosaurs_ruled_the_earth.mp3"
+      id="youEscaped!"
+    ></audio>
+    <div id="gameOverScreen">
+      <h1>YOU DIED</h1>
+
+      <button id="tryAgainButton" onclick="location.reload()">TRY AGAIN</button>
+    </div>
+    <div id="escapeScreen">
+      <h1>YOU ESCAPED!!</h1>
+
+      <iframe
+        id="escapeVideo"
+        src=""
+        title="You Escaped Video"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen
+      >
+      </iframe>
+    </div>
+
+    <!-- INVISIBLE CLICKABLE CRATE -->
+    <button
+      id="rightCornerButton"
+      type="button"
+      onclick="openCornerModal()"
+      aria-label="Inspect the crate"
+      style="display: none"
+    ></button>
+
+    <!-- CRATE MODAL -->
+    <div id="cornerModal">
+      <div class="modal-content">
+        <button id="closeModal" type="button" onclick="closeCornerModal()">
+          X
+        </button>
+
+        <h1>NOTHING IS THERE LOL</h1>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
