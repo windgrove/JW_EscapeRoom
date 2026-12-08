@@ -1,0 +1,430 @@
+body {
+  height: 100vh;
+  width: 100vw;
+  display: block;
+  background-image: url("images/jurassic_night.png"); /* The image used */
+  background-position: center; /* Center the image */
+  background-repeat: no-repeat; /* Do not repeat the image */
+  background-size: cover;
+  overflow: hidden;
+}
+body {
+  font-size: 50px;
+}
+
+.box1 {
+  height: 100%;
+  width: 25%;
+}
+
+.box2 {
+  height: 100%;
+  width: 50%;
+}
+
+.row1 {
+  height: 20%;
+  width: 100%;
+  display: flex;
+}
+
+.row2 {
+  height: 60%;
+  width: 100%;
+  display: flex;
+}
+.firstbox {
+  position: absolute;
+  left: 38.5%;
+  bottom: 4.5%;
+  height: 7.5%;
+  width: 7.5%;
+}
+.secondbox {
+  position: absolute;
+  left: 42.85%;
+  bottom: 4.5%;
+  height: 7.5%;
+  width: 7.5%;
+}
+.thirdbox {
+  position: absolute;
+  left: 47%;
+  bottom: 4.5%;
+  height: 7.5%;
+  width: 7.5%;
+}
+.fourthbox {
+  position: absolute;
+  right: 41.25%;
+  bottom: 4.5%;
+  height: 7.5%;
+  width: 7.5%;
+}
+.fifthbox {
+  position: absolute;
+  right: 37%;
+  bottom: 4.5%;
+  height: 7.5%;
+  width: 7.5%;
+}
+.scene {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+}
+.center-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.clickable1 {
+  filter: brightness(85%) drop-shadow(2px 8px 3px);
+}
+/* changes to the style when the user HOVERS */
+.clickable1:hover {
+  cursor: pointer;
+  filter: brightness(100%) drop-shadow(2px 8px 3px);
+  transform: scale(1.04);
+}
+/* changes to the style when the user CLICKS */
+.clickable1:active {
+  filter: drop-shadow(0px 0px 3px);
+  transform: scale(0.98);
+}
+.fly-forward {
+  transform: translate(50%, 0);
+  transition: transform 4s;
+}
+.black {
+  background-color: black;
+}
+
+.red {
+  background-color: red;
+}
+
+.yellow {
+  background-color: yellow;
+}
+
+.green {
+  background-color: green;
+}
+
+.blue {
+  background-color: blue;
+}
+
+.purple {
+  background-color: purple;
+}
+
+.white {
+  background-color: white;
+}
+.text {
+  position: fixed;
+  top: 60%;
+  left: 35%;
+  z-index: 10;
+
+  font-size: 30px;
+  font-weight: bold;
+  color: white;
+
+  text-shadow: 3px 3px 5px black;
+
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+.boat {
+  position: absolute;
+  cursor: pointer;
+}
+/* Boat movement after 10 clicks */
+#jw_boat.boat-move {
+  animation: boatLeft 7.5s linear forwards;
+}
+#spinosaurus {
+  opacity: 0;
+}
+
+/* Spinosaurus appears after 2 clicks */
+#spinosaurus.spino-move {
+  opacity: 1;
+  animation: spinoLeft 6.7s linear forwards;
+}
+
+/* Boat animation */
+@keyframes boatLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-1200px);
+  }
+}
+
+/* Spinosaurus animation */
+@keyframes spinoLeft {
+  from {
+    transform: translate(50%, 0);
+  }
+  to {
+    transform: translate(calc(50% - 1200px), 0);
+  }
+}
+/* FULL SCREEN GAME OVER */
+#gameOverScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  background-image: url("images/spinosaurus101.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999;
+}
+/* BOAT SHAKE ANIMATION */
+#jw_boat.boat-shake {
+  animation: boatShake 0.4s ease-in-out;
+}
+
+@keyframes boatShake {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+
+  20% {
+    transform: translateX(-8px) rotate(-2deg);
+  }
+
+  40% {
+    transform: translateX(8px) rotate(2deg);
+  }
+
+  60% {
+    transform: translateX(-8px) rotate(-2deg);
+  }
+
+  80% {
+    transform: translateX(8px) rotate(2deg);
+  }
+
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+/* CLICKED INVENTORY ITEMS */
+.inventory-item.item-collected {
+  opacity: 0.35;
+  filter: grayscale(100%);
+  pointer-events: none;
+}
+
+/* LOCKED BOAT */
+#jw_boat.boat-locked {
+  cursor: not-allowed;
+}
+
+#jw_boat.boat-locked:hover {
+  cursor: not-allowed;
+  filter: brightness(60%);
+}
+
+/* YOU DIED TEXT */
+#gameOverScreen h1 {
+  color: red;
+  font-size: 90px;
+  font-weight: bold;
+
+  text-align: center;
+
+  text-shadow: 4px 4px 5px black, 0 0 15px black;
+}
+#jw_boat {
+  transition: filter 0.2s ease;
+}
+
+#jw_boat:hover {
+  filter: drop-shadow(2px 0 0 #00bfff) drop-shadow(-2px 0 0 #00bfff)
+    drop-shadow(0 2px 0 #00bfff) drop-shadow(0 -2px 0 #00bfff)
+    drop-shadow(0 0 8px #00bfff);
+
+  cursor: pointer;
+}
+/* Bright blue outline when hovering over inventory images */
+.firstbox img:hover,
+.secondbox img:hover,
+.thirdbox img:hover,
+.fourthbox img:hover,
+.fifthbox img:hover {
+  cursor: pointer;
+
+  filter: drop-shadow(2px 0 0 #00bfff) drop-shadow(-2px 0 0 #00bfff)
+    drop-shadow(0 2px 0 #00bfff) drop-shadow(0 -2px 0 #00bfff)
+    drop-shadow(0 0 8px #00bfff);
+
+  transform: scale(1.06);
+}
+#escapeScreen {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  z-index: 10000;
+
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+#escapeScreen h1 {
+  color: white;
+  font-size: 65px;
+  text-align: center;
+  z-index: 2;
+  position: absolute;
+  top: 5%;
+  text-shadow: 3px 3px 8px black;
+}
+
+#escapeVideo {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+/* TRY AGAIN BUTTON */
+#tryAgainButton {
+  position: absolute;
+  top: 65%;
+  padding: 15px 35px;
+  font-size: 28px;
+  font-weight: bold;
+  color: white;
+  background-color: #cc0000;
+  border: 3px solid white;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#tryAgainButton:hover {
+  background-color: #ff2222;
+  transform: scale(1.1);
+}
+/* INVISIBLE CLICKABLE CRATE */
+/* INVISIBLE CLICKABLE CRATE */
+#rightCornerButton {
+  position: fixed;
+
+  right: 1%;
+  top: 52%;
+  width: 11%;
+  height: 25%;
+
+  /* Completely invisible but still clickable */
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  outline: none;
+  box-shadow: none;
+  opacity: 0;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  cursor: pointer;
+  z-index: 50;
+}
+
+/* MODAL BACKGROUND */
+#cornerModal {
+  display: none;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.8);
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 200;
+}
+
+/* MODAL WINDOW */
+.modal-content {
+  position: relative;
+
+  background: #101b30;
+  color: white;
+
+  border: 4px solid #00aaff;
+  border-radius: 15px;
+
+  padding: 50px;
+  text-align: center;
+
+  width: 450px;
+  max-width: 80%;
+}
+
+/* MODAL TEXT */
+.modal-content h1 {
+  font-size: 35px;
+  color: white;
+}
+
+/* CLOSE BUTTON */
+#closeModal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+
+  background: red;
+  color: white;
+
+  border: none;
+  border-radius: 5px;
+
+  padding: 8px 13px;
+  font-size: 20px;
+
+  cursor: pointer;
+}
+/* BOAT SPEECH BUBBLE */
+#boatSpeechBubble {
+  position: fixed;
+
+  /* Position above and to the left of the boat */
+  left: 25%;
+  top: 25%;
+
+  width: 270px;
+  height: auto;
+
+  z-index: 15;
+
+  /* Prevent the bubble from interfering with clicks */
+  pointer-events: none;
+}
